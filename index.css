@@ -12,6 +12,10 @@ html, body {
   max-width: 100%;
 }
 
+[data-aos] {
+  overflow-x: hidden;
+}
+
 .web-title {
     text-decoration: none;
     font-family: "Poppins", sans-serif;
@@ -69,7 +73,7 @@ html, body {
 /* ── Hero Layout ── */
 .hero-section {
   display: flex;
-  min-height: 100vh;
+  min-height: 100%;
   background-color: #121212;
   padding-top: 70px;
   overflow: hidden;
@@ -220,7 +224,7 @@ html, body {
 
   .hero-image-side {
     width: 100%;
-    height: 55vw;
+    height: 55%;
     max-height: 380px;
   }
 
