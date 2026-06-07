@@ -61,7 +61,6 @@ body {
 }
 
 /* ── Hero Layout ── */
-/* NOTE: No clip-path, no overflow:hidden here — both break scrollspy */
 .hero-section {
   display: flex;
   min-height: 100vh;
@@ -73,7 +72,7 @@ body {
   position: relative;
   width: 40%;
   flex-shrink: 0;
-  overflow: hidden; /* safe — contains image scale effect only */
+  overflow: hidden;
 }
 
 .hero-img {
@@ -97,7 +96,6 @@ body {
   align-items: center;
   justify-content: flex-start;
   padding: 0.5rem 3rem 4rem 2rem;
-  overflow: hidden; /* contains text from bleeding out */
 }
 
 .hero-text-inner {
@@ -135,7 +133,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* KEY FIX: no white-space:nowrap — this was causing horizontal overflow */
 .hero-name {
   display: block;
   font-size: clamp(2.5rem, 5vw, 4rem);
@@ -212,6 +209,7 @@ body {
 @media (max-width: 768px) {
   .hero-section {
     flex-direction: column;
+    overflow: hidden;
   }
   .hero-image-side {
     width: 100%;
@@ -237,15 +235,15 @@ body {
   .hero-heading { text-align: center; }
   .hero-name {
     text-align: center;
-    font-size: clamp(2rem, 8vw, 3rem);
+    font-size: clamp(2rem, 7vw, 2.8rem);
   }
   .hero-sub {
     text-align: center;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
   }
   .hero-desc {
     text-align: center;
-    max-width: 600px;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
@@ -548,7 +546,7 @@ body {
   flex-direction: column;
   justify-content: center;
   flex: 1;
-  min-width: 0; /* prevents flex child from overflowing */
+  min-width: 0;
 }
 
 .project-number {
@@ -678,7 +676,6 @@ body {
 }
 
 /* ── Contacts Section ── */
-/* NOTE: No overflow:hidden here — it was breaking scrollspy */
 .contact-section {
   padding: 10rem 5%;
 }
@@ -808,15 +805,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Clip the rings at wrapper level using padding space */
+  padding: 36px; /* enough room for the outermost ring (inset: -28px) */
+  margin: -36px; /* cancel out the padding so layout isn't affected */
+  overflow: hidden; /* clip here — wrapper is not a scroll-tracked element */
 }
 
-/* KEY FIX: overflow:hidden only on the frame itself — clips rings without affecting scroll */
 .contact-photo-frame {
   position: relative;
   width: 300px;
   height: 300px;
   isolation: isolate;
-  overflow: hidden;
+  /* NO overflow:hidden here — that was cutting the rings */
 }
 
 .contact-photo-border-ring {
@@ -905,6 +905,14 @@ body {
   .contact-photo-side {
     padding: 2rem 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .contact-photo-frame {
+    width: 240px;
+    height: 240px;
+  }
+  .contact-photo {
+    width: 240px;
+    height: 240px;
   }
   .contact-subtext { max-width: 100%; }
 }
